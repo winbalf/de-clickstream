@@ -1,0 +1,13 @@
+.env
+profiles.yml
+__pycache__/
+*.pyc
+.venv/
+venv/
+checkpoints/
+spark-warehouse/
+dbt_packages/
+target/
+logs/
+*.log
+.DS_Store

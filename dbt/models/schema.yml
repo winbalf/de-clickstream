@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: fct_sessions
+    columns:
+      - name: session_id
+        tests: [unique, not_null]
+      - name: user_id
+        tests: [not_null]
+  - name: fct_ctr_by_campaign
+    columns:
+      - name: campaign_id
+        tests: [not_null]
+      - name: event_date
+        tests: [not_null]

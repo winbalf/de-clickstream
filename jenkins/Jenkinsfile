@@ -1,0 +1,34 @@
+pipeline {
+  agent any
+  environment {
+    PGURI = 'postgresql://clickstream:clickstream@localhost:5434/clickstream'
+    POSTGRES_USER = 'clickstream'
+    POSTGRES_PASSWORD = 'clickstream'
+    POSTGRES_DB = 'clickstream'
+    POSTGRES_HOST = 'localhost'
+    POSTGRES_PORT = '5434'
+    POSTGRES_SCHEMA = 'analytics'
+  }
+  stages {
+    stage('Lint Python') {
+      steps {
+        sh 'python3 -m compileall kafka/producer scripts'
+      }
+    }
+    stage('dbt build') {
+      steps {
+        dir("${WORKSPACE}") {
+          sh '''
+            cp profiles.yml.example profiles.yml || true
+            export DBT_PROFILES_DIR="$(pwd)"
+            uvx --from dbt-postgres dbt build --project-dir dbt --profiles-dir "$(pwd)"
+          '''
+        }
+      }
+    }
+  }
+  post {
+    success { echo 'Clickstream CI passed' }
+    failure { echo 'Clickstream CI failed' }
+  }
+}

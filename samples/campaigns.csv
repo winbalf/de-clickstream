@@ -1,0 +1,5 @@
+campaign_id,campaign_name,channel,start_date,budget_usd
+camp_search_brand,Search Brand,search,2026-01-01,5000
+camp_social_retarget,Social Retarget,social,2026-02-15,3000
+camp_email_newsletter,Email Newsletter,email,2026-03-01,1200
+camp_display_awareness,Display Awareness,display,2026-01-20,8000
